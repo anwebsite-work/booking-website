@@ -1,0 +1,59 @@
+.sbm-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.sbm-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.sbm-stat-card,
+.sbm-admin-panel {
+    background: #fff;
+    border: 1px solid #dde4ea;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 30px rgba(18, 38, 63, 0.06);
+}
+
+.sbm-stat-card span {
+    display: block;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.sbm-stat-card strong {
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.sbm-filter-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 18px 0;
+}
+
+.sbm-two-column {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 960px) {
+    .sbm-admin-grid,
+    .sbm-stats-grid,
+    .sbm-two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .sbm-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
