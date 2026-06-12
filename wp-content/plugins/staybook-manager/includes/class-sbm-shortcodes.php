@@ -20,6 +20,11 @@ class SBM_Shortcodes {
         add_shortcode('staybook_blog', array($this, 'render_blog'));
         add_shortcode('staybook_about', array($this, 'render_about'));
         add_shortcode('staybook_contact', array($this, 'render_contact'));
+        add_shortcode('staybook_gallery_en', array($this, 'render_gallery_en'));
+        add_shortcode('staybook_restaurant_en', array($this, 'render_restaurant_en'));
+        add_shortcode('staybook_blog_en', array($this, 'render_blog_en'));
+        add_shortcode('staybook_about_en', array($this, 'render_about_en'));
+        add_shortcode('staybook_contact_en', array($this, 'render_contact_en'));
 
         add_action('admin_post_nopriv_sbm_submit_booking', array($this, 'handle_booking_submission'));
         add_action('admin_post_sbm_submit_booking', array($this, 'handle_booking_submission'));
@@ -60,7 +65,9 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
     }
 
     public function render_restaurant() {
@@ -98,7 +105,9 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
     }
 
     public function render_blog() {
@@ -132,7 +141,9 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
     }
 
     public function render_about() {
@@ -155,7 +166,9 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
     }
 
     public function render_contact() {
@@ -183,7 +196,177 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
+    }
+
+    public function render_gallery_en() {
+        $items = array(
+            array('seed' => 'staybook-lobby', 'title' => 'Welcome lobby', 'cat' => 'Space'),
+            array('seed' => 'staybook-suite', 'title' => 'Sea-view suite', 'cat' => 'Rooms'),
+            array('seed' => 'staybook-pool', 'title' => 'Rooftop pool', 'cat' => 'Facilities'),
+            array('seed' => 'staybook-breakfast', 'title' => 'Private breakfast', 'cat' => 'Dining'),
+            array('seed' => 'staybook-spa', 'title' => 'Relaxing spa', 'cat' => 'Wellness'),
+            array('seed' => 'staybook-terrace', 'title' => 'Sunset terrace', 'cat' => 'Experience'),
+            array('seed' => 'staybook-family-room', 'title' => 'Family room', 'cat' => 'Rooms'),
+            array('seed' => 'staybook-restaurant', 'title' => 'Restaurant', 'cat' => 'Dining'),
+            array('seed' => 'staybook-city-view', 'title' => 'City view', 'cat' => 'Space'),
+        );
+
+        ob_start();
+        ?>
+        <section class="static-page-section">
+            <div class="static-page-head" data-reveal>
+                <span class="section-label">Gallery</span>
+                <h2>See the stay before you book</h2>
+                <p>A simple look at our rooms, dining areas, facilities, and guest experiences.</p>
+            </div>
+            <div class="gallery-masonry" data-reveal-group>
+                <?php foreach ($items as $index => $item) : ?>
+                    <figure class="gallery-tile<?php echo 0 === $index || 5 === $index ? ' gallery-tile--wide' : ''; ?>" data-reveal>
+                        <img src="<?php echo esc_url('https://picsum.photos/seed/' . $item['seed'] . '/900/650'); ?>" alt="<?php echo esc_attr($item['title']); ?>" loading="lazy">
+                        <figcaption><span><?php echo esc_html($item['cat']); ?></span><strong><?php echo esc_html($item['title']); ?></strong></figcaption>
+                    </figure>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php
+
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
+    }
+
+    public function render_restaurant_en() {
+        $menus = array(
+            array('name' => 'Signature Breakfast', 'desc' => 'Asian and Western breakfast, local fruit, and fresh coffee.', 'price' => '320,000 VND'),
+            array('name' => 'Coastal Lunch Set', 'desc' => 'Seasonal seafood, tropical salad, and a light main course.', 'price' => '580,000 VND'),
+            array('name' => 'Chef Dinner Tasting', 'desc' => 'A 5-course dinner with wine or mocktail pairing.', 'price' => '1,450,000 VND'),
+        );
+
+        ob_start();
+        ?>
+        <section class="static-page-section restaurant-page">
+            <div class="static-split">
+                <div data-reveal>
+                    <span class="section-label">Restaurant</span>
+                    <h2>Easy dining for every part of your stay</h2>
+                    <p>Our restaurant is open all day for breakfast, light lunch sets, private dinners, and seasonal menus for couples, families, or small groups.</p>
+                    <div class="static-feature-list">
+                        <span>Local ingredients</span>
+                        <span>Room service</span>
+                        <span>Private set menus</span>
+                    </div>
+                </div>
+                <img src="https://picsum.photos/seed/staybook-dining-room/900/650" alt="StayBook restaurant" loading="lazy" data-reveal="right">
+            </div>
+            <div class="menu-grid" data-reveal-group>
+                <?php foreach ($menus as $menu) : ?>
+                    <article class="menu-card" data-reveal>
+                        <span><?php echo esc_html($menu['price']); ?></span>
+                        <h3><?php echo esc_html($menu['name']); ?></h3>
+                        <p><?php echo esc_html($menu['desc']); ?></p>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php
+
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
+    }
+
+    public function render_blog_en() {
+        $posts = array(
+            array('seed' => 'staybook-guide-1', 'cat' => 'Guide', 'title' => 'How to choose the right room for a family trip', 'desc' => 'Check capacity, kitchen access, family-friendly amenities, and check-in rules before booking.'),
+            array('seed' => 'staybook-guide-2', 'cat' => 'Experience', 'title' => 'A slow and simple day by the coast', 'desc' => 'A gentle plan from breakfast and spa time to sunset and a private dinner.'),
+            array('seed' => 'staybook-guide-3', 'cat' => 'Booking Tips', 'title' => 'When should you book early for better prices?', 'desc' => 'A clear guide for weekends, peak season, and holiday dates.'),
+        );
+
+        ob_start();
+        ?>
+        <section class="static-page-section">
+            <div class="static-page-head" data-reveal>
+                <span class="section-label">Blog</span>
+                <h2>Simple travel guides and stay ideas</h2>
+                <p>Helpful articles about rooms, guest experiences, and how to plan an easier trip.</p>
+            </div>
+            <div class="blog-card-grid" data-reveal-group>
+                <?php foreach ($posts as $post) : ?>
+                    <article class="blog-card" data-reveal>
+                        <img src="<?php echo esc_url('https://picsum.photos/seed/' . $post['seed'] . '/760/480'); ?>" alt="<?php echo esc_attr($post['title']); ?>" loading="lazy">
+                        <div>
+                            <span><?php echo esc_html($post['cat']); ?></span>
+                            <h3><?php echo esc_html($post['title']); ?></h3>
+                            <p><?php echo esc_html($post['desc']); ?></p>
+                            <a href="<?php echo esc_url(get_post_type_archive_link('sbm_property') ?: home_url('/cho-o')); ?>">View rooms</a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php
+
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
+    }
+
+    public function render_about_en() {
+        ob_start();
+        ?>
+        <section class="static-page-section">
+            <div class="static-split">
+                <img src="https://picsum.photos/seed/staybook-about-team/900/650" alt="StayBook team" loading="lazy" data-reveal="left">
+                <div data-reveal>
+                    <span class="section-label">About</span>
+                    <h2>StayBook makes stays easy to book and simple to manage</h2>
+                    <p>StayBook combines a clean booking website with a practical management flow for hotels, homestays, villas, and small resorts.</p>
+                    <div class="about-number-grid">
+                        <div><strong>15+</strong><span>Years of experience</span></div>
+                        <div><strong>24/7</strong><span>Guest support</span></div>
+                        <div><strong>4.8</strong><span>Average guest rating</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <?php
+
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
+    }
+
+    public function render_contact_en() {
+        ob_start();
+        ?>
+        <section class="static-page-section contact-page">
+            <div class="contact-grid">
+                <div class="contact-card" data-reveal>
+                    <span class="section-label">Contact</span>
+                    <h2>Need help with a booking?</h2>
+                    <p>Send us a request or contact the StayBook team directly by phone or email.</p>
+                    <div class="contact-lines">
+                        <a href="tel:<?php echo esc_attr(get_option('royelle_phone', '1000000000')); ?>"><?php echo esc_html(get_option('royelle_phone', '(000) 000-0000')); ?></a>
+                        <a href="mailto:<?php echo esc_attr(get_option('royelle_email', 'example@gmail.com')); ?>"><?php echo esc_html(get_option('royelle_email', 'example@gmail.com')); ?></a>
+                        <span><?php echo esc_html(get_option('royelle_address', '2464 Royal Ln. Mesa, New Jersey 45463')); ?></span>
+                    </div>
+                </div>
+                <form class="contact-form-card" data-reveal="right">
+                    <label>Full name<input type="text" placeholder="Alex Nguyen"></label>
+                    <label>Email<input type="email" placeholder="email@example.com"></label>
+                    <label>Request<textarea rows="5" placeholder="I need a room for 2 guests this weekend..."></textarea></label>
+                    <button class="sbm-button" type="button">Send Request</button>
+                </form>
+            </div>
+        </section>
+        <?php
+
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
     }
 
     public function handle_booking_submission() {
@@ -254,7 +437,9 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
     }
 
     public function render_listings($atts) {
@@ -395,7 +580,9 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
     }
 
     public function render_property($atts) {
@@ -513,7 +700,9 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
     }
 
     public function render_booking_form($atts) {
@@ -528,11 +717,11 @@ class SBM_Shortcodes {
         }
 
         if (! $property_id) {
-            return '<div class="sbm-alert sbm-alert-error">Chưa có chỗ ở nào được chọn để đặt phòng.</div>';
+            return '<div class="sbm-alert sbm-alert-error">No stay has been selected for booking.</div>';
         }
 
         if ('yes' === sbm_get_setting('require_login_to_book') && ! is_user_logged_in()) {
-            return '<div class="sbm-alert sbm-alert-error">Vui lòng đăng nhập để đặt phòng.</div>';
+            return '<div class="sbm-alert sbm-alert-error">Please log in to book.</div>';
         }
 
         $check_in    = isset($_GET['check_in']) ? sanitize_text_field(wp_unslash($_GET['check_in'])) : '';
@@ -631,7 +820,9 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
     }
 
     public function render_my_bookings() {
@@ -695,6 +886,138 @@ class SBM_Shortcodes {
         </section>
         <?php
 
-        return ob_get_clean();
+        $html = ob_get_clean();
+
+        return $this->englishize($html);
+    }
+
+    protected function englishize($html) {
+        $map = array(
+            'TÃ¬m chá»— á»Ÿ phÃ¹ há»£p chá»‰ trong vÃ i thao tÃ¡c' => 'Find the right stay in a few easy steps',
+            'Khu vá»±c' => 'Location',
+            'Má»i nÆ¡i' => 'Any location',
+            'Loáº¡i hÃ¬nh' => 'Type',
+            'Táº¥t cáº£' => 'All types',
+            'Sá»‘ khÃ¡ch' => 'Guests',
+            'TÃ¬m ngay' => 'Search',
+            'Danh sÃ¡ch chá»— á»Ÿ' => 'Available Stays',
+            'Lá»±a chá»n phÃ¹ há»£p cho ká»³ nghá»‰ tiáº¿p theo' => 'Good options for your next trip',
+            'khÃ¡ch' => 'guests',
+            'Äiá»ƒm Ä‘áº¿n Ä‘áº¹p' => 'Great location',
+            'Ä‘Ãªm' => 'night',
+            'CÃ²n phÃ²ng' => 'Available',
+            'Háº¿t phÃ²ng' => 'Unavailable',
+            'Äáº·t ngay' => 'Book Now',
+            'ChÆ°a tÃ¬m tháº¥y chá»— á»Ÿ phÃ¹ há»£p' => 'No matching stays found',
+            'HÃ£y Ä‘á»•i ngÃ y, Ä‘á»‹a Ä‘iá»ƒm hoáº·c sá»‘ lÆ°á»£ng khÃ¡ch Ä‘á»ƒ thá»­ láº¡i.' => 'Try changing your dates, location, or number of guests.',
+            'Báº¡n hÃ£y chá»n má»™t chá»— á»Ÿ Ä‘á»ƒ xem chi tiáº¿t Ä‘áº·t phÃ²ng.' => 'Please choose a stay to view booking details.',
+            'Äiá»ƒm Ä‘áº¿n' => 'Destination',
+            'phÃ²ng ngá»§' => 'bedrooms',
+            'phÃ²ng táº¯m' => 'bathrooms',
+            'MÃ´ táº£ chá»— á»Ÿ' => 'Stay Description',
+            'Tiá»‡n Ã­ch ná»•i báº­t' => 'Key Amenities',
+            'ChÃ­nh sÃ¡ch nháº­n vÃ  tráº£ phÃ²ng' => 'Check-in and Check-out Policy',
+            'Nháº­n phÃ²ng tá»«' => 'Check-in from',
+            'Tráº£ phÃ²ng trÆ°á»›c' => 'Check-out before',
+            'Phá»¥ thu khÃ¡ch vÆ°á»£t sá»‘ lÆ°á»£ng tiÃªu chuáº©n sáº½ Ä‘Æ°á»£c tÃ­nh theo tá»«ng Ä‘Ãªm.' => 'Extra guests may be charged per night.',
+            'Booking Ä‘Æ°á»£c giá»¯ lá»‹ch ngay sau khi admin xÃ¡c nháº­n trÃªn há»‡ thá»‘ng.' => 'Your dates are held after the team confirms your booking.',
+            'ThÃ´ng tin Ä‘áº·t phÃ²ng' => 'Booking Information',
+            'GiÃ¡ tá»«:' => 'Price from:',
+            'PhÃ­ vá»‡ sinh:' => 'Cleaning fee:',
+            'Äáº·t phÃ²ng ngay' => 'Book Now',
+            'ChÆ°a cÃ³ chá»— á»Ÿ nÃ o Ä‘Æ°á»£c chá»n Ä‘á»ƒ Ä‘áº·t phÃ²ng.' => 'No stay has been selected for booking.',
+            'Vui lÃ²ng Ä‘Äƒng nháº­p Ä‘á»ƒ Ä‘áº·t phÃ²ng.' => 'Please log in to book.',
+            'HoÃ n táº¥t thÃ´ng tin Ä‘áº·t phÃ²ng' => 'Complete Your Booking Details',
+            'Há» vÃ  tÃªn' => 'Full Name',
+            'Sá»‘ Ä‘iá»‡n thoáº¡i' => 'Phone Number',
+            'HÃ¬nh thá»©c thanh toÃ¡n' => 'Payment Method',
+            'Thanh toÃ¡n sau' => 'Pay Later',
+            'Chuyá»ƒn khoáº£n' => 'Bank Transfer',
+            'YÃªu cáº§u thÃªm' => 'Special Requests',
+            'Giá» Ä‘áº¿n dá»± kiáº¿n, nhu cáº§u check-in sá»›m, trang trÃ­ phÃ²ng...' => 'Arrival time, early check-in, room setup, or other notes...',
+            'Gá»­i booking' => 'Send Booking',
+            'Táº¡m tÃ­nh' => 'Price Estimate',
+            'Sá»‘ Ä‘Ãªm:' => 'Nights:',
+            'Tiá»n phÃ²ng:' => 'Room subtotal:',
+            'PhÃ­ khÃ¡ch phá»¥:' => 'Extra guest fee:',
+            'PhÃ­ vá»‡ sinh:' => 'Cleaning fee:',
+            'PhÃ­ dá»‹ch vá»¥:' => 'Service fee:',
+            'Tá»•ng táº¡m tÃ­nh' => 'Estimated Total',
+            'Nháº­p ngÃ y nháº­n vÃ  tráº£ phÃ²ng Ä‘á»ƒ xem tá»•ng táº¡m tÃ­nh.' => 'Enter check-in and check-out dates to see the estimate.',
+            'Theo dÃµi booking' => 'Track Booking',
+            'Tráº¡ng thÃ¡i Ä‘áº·t phÃ²ng cá»§a báº¡n' => 'Your Booking Status',
+            'Nháº­p email Ä‘Ã£ dÃ¹ng Ä‘á»ƒ Ä‘áº·t phÃ²ng' => 'Enter the email used for your booking',
+            'Tra cá»©u' => 'Search',
+            'MÃ£' => 'Code',
+            'Chá»— á»Ÿ' => 'Stay',
+            'Lá»‹ch á»Ÿ' => 'Stay Dates',
+            'Tráº¡ng thÃ¡i' => 'Status',
+            'Thanh toÃ¡n' => 'Payment',
+            'Tá»•ng tiá»n' => 'Total',
+            'ChÆ°a cÃ³ booking nÃ o Ä‘Æ°á»£c tÃ¬m tháº¥y.' => 'No bookings were found.',
+            'Booking Ä‘Ã£ Ä‘Æ°á»£c gá»­i thÃ nh cÃ´ng.' => 'Your booking request was sent successfully.',
+            'Booking đã được gửi thành công.' => 'Your booking request was sent successfully.',
+            'Tìm chỗ ở phù hợp chỉ trong vài thao tác' => 'Find the right stay in a few easy steps',
+            'Khu vực' => 'Location',
+            'Mọi nơi' => 'Any location',
+            'Loại hình' => 'Type',
+            'Tất cả' => 'All types',
+            'Số khách' => 'Guests',
+            'Tìm ngay' => 'Search',
+            'Danh sách chỗ ở' => 'Available Stays',
+            'Lựa chọn phù hợp cho kỳ nghỉ tiếp theo' => 'Good options for your next trip',
+            'khách' => 'guests',
+            'Còn phòng' => 'Available',
+            'Hết phòng' => 'Unavailable',
+            'Đặt ngay' => 'Book Now',
+            'Chưa tìm thấy chỗ ở phù hợp' => 'No matching stays found',
+            'Hãy đổi ngày, địa điểm hoặc số lượng khách để thử lại.' => 'Try changing your dates, location, or number of guests.',
+            'Bạn hãy chọn một chỗ ở để xem chi tiết đặt phòng.' => 'Please choose a stay to view booking details.',
+            'Điểm đến' => 'Destination',
+            'phòng ngủ' => 'bedrooms',
+            'phòng tắm' => 'bathrooms',
+            'Mô tả chỗ ở' => 'Stay Description',
+            'Tiện ích nổi bật' => 'Key Amenities',
+            'Chính sách nhận và trả phòng' => 'Check-in and Check-out Policy',
+            'Nhận phòng từ' => 'Check-in from',
+            'Trả phòng trước' => 'Check-out before',
+            'Phụ thu khách vượt số lượng tiêu chuẩn sẽ được tính theo từng đêm.' => 'Extra guests may be charged per night.',
+            'Booking được giữ lịch ngay sau khi admin xác nhận trên hệ thống.' => 'Your dates are held after the team confirms your booking.',
+            'Thông tin đặt phòng' => 'Booking Information',
+            'Giá từ:' => 'Price from:',
+            'Phí vệ sinh:' => 'Cleaning fee:',
+            'Đặt phòng ngay' => 'Book Now',
+            'Chưa có chỗ ở nào được chọn để đặt phòng.' => 'No stay has been selected for booking.',
+            'Vui lòng đăng nhập để đặt phòng.' => 'Please log in to book.',
+            'Hoàn tất thông tin đặt phòng' => 'Complete Your Booking Details',
+            'Họ và tên' => 'Full Name',
+            'Số điện thoại' => 'Phone Number',
+            'Hình thức thanh toán' => 'Payment Method',
+            'Thanh toán sau' => 'Pay Later',
+            'Chuyển khoản' => 'Bank Transfer',
+            'Yêu cầu thêm' => 'Special Requests',
+            'Giờ đến dự kiến, nhu cầu check-in sớm, trang trí phòng...' => 'Arrival time, early check-in, room setup, or other notes...',
+            'Gửi booking' => 'Send Booking',
+            'Tạm tính' => 'Price Estimate',
+            'Số đêm:' => 'Nights:',
+            'Tiền phòng:' => 'Room subtotal:',
+            'Phí khách phụ:' => 'Extra guest fee:',
+            'Phí dịch vụ:' => 'Service fee:',
+            'Tổng tạm tính' => 'Estimated Total',
+            'Nhập ngày nhận và trả phòng để xem tổng tạm tính.' => 'Enter check-in and check-out dates to see the estimate.',
+            'Theo dõi booking' => 'Track Booking',
+            'Trạng thái đặt phòng của bạn' => 'Your Booking Status',
+            'Nhập email đã dùng để đặt phòng' => 'Enter the email used for your booking',
+            'Tra cứu' => 'Search',
+            'Mã' => 'Code',
+            'Chỗ ở' => 'Stay',
+            'Lịch ở' => 'Stay Dates',
+            'Trạng thái' => 'Status',
+            'Thanh toán' => 'Payment',
+            'Tổng tiền' => 'Total',
+            'Chưa có booking nào được tìm thấy.' => 'No bookings were found.',
+        );
+
+        return strtr($html, $map);
     }
 }

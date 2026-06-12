@@ -6,7 +6,7 @@ if (! defined('ABSPATH')) {
 
 function sbm_get_settings() {
     $defaults = array(
-        'currency_symbol'         => '₫',
+        'currency_symbol'         => 'VND',
         'currency_code'           => 'VND',
         'service_fee_type'        => 'percent',
         'service_fee_amount'      => '5',
@@ -14,7 +14,9 @@ function sbm_get_settings() {
         'require_login_to_book'   => 'no',
         'default_booking_status'  => 'pending',
         'notification_email'      => get_option('admin_email'),
-        'bank_transfer_text'      => "Vui lòng chuyển khoản vào tài khoản của bạn và ghi rõ mã booking trong nội dung giao dịch.\nNgân hàng: StayBook Bank\nSTK: 123456789",
+        'bank_transfer_text'      => "Please transfer the deposit and include your booking code in the payment note.
+Bank: StayBook Bank
+Account number: 123456789",
     );
 
     return wp_parse_args(get_option(SBM_OPTION_KEY, array()), $defaults);
@@ -45,7 +47,7 @@ function sbm_get_property_details($post_id) {
         'cleaning_fee'     => (float) sbm_get_property_meta($post_id, 'cleaning_fee', 0),
         'extra_guest_fee'  => (float) sbm_get_property_meta($post_id, 'extra_guest_fee', 0),
         'deposit_percent'  => (int) sbm_get_property_meta($post_id, 'deposit_percent', 30),
-        'cancellation'     => sbm_get_property_meta($post_id, 'cancellation', 'Hủy miễn phí trước 7 ngày. Sau thời hạn này, phí hủy tương đương 30% tổng booking.'),
+        'cancellation'     => sbm_get_property_meta($post_id, 'cancellation', 'Free cancellation up to 7 days before arrival. After that, the cancellation fee is 30% of the booking total.'),
         'nearby_places'    => sbm_get_property_meta($post_id, 'nearby_places'),
         'experience_notes' => sbm_get_property_meta($post_id, 'experience_notes'),
         'house_rules'      => sbm_get_property_meta($post_id, 'house_rules'),
@@ -63,36 +65,36 @@ function sbm_get_property_details($post_id) {
 }
 
 function sbm_format_money($amount) {
-    $symbol = sbm_get_setting('currency_symbol', '₫');
+    $symbol = sbm_get_setting('currency_symbol', 'VND');
 
     return number_format_i18n((float) $amount, 0) . ' ' . $symbol;
 }
 
 function sbm_get_property_types() {
     return array(
-        'hotel'     => 'Khách sạn',
+        'hotel'     => 'Hotel',
         'homestay'  => 'Homestay',
         'villa'     => 'Villa',
-        'apartment' => 'Căn hộ',
+        'apartment' => 'Apartment',
         'resort'    => 'Resort',
     );
 }
 
 function sbm_get_booking_statuses() {
     return array(
-        'pending'    => 'Chờ xác nhận',
-        'confirmed'  => 'Đã xác nhận',
-        'checked_in' => 'Đang lưu trú',
-        'completed'  => 'Hoàn tất',
-        'cancelled'  => 'Đã hủy',
+        'pending'    => 'Waiting for confirmation',
+        'confirmed'  => 'Confirmed',
+        'checked_in' => 'Checked in',
+        'completed'  => 'Completed',
+        'cancelled'  => 'Cancelled',
     );
 }
 
 function sbm_get_payment_statuses() {
     return array(
-        'pending'  => 'Chưa thanh toán',
-        'paid'     => 'Đã thanh toán',
-        'refunded' => 'Đã hoàn tiền',
+        'pending'  => 'Unpaid',
+        'paid'     => 'Paid',
+        'refunded' => 'Refunded',
     );
 }
 
@@ -123,7 +125,7 @@ function sbm_notice() {
     }
 
     $class  = 'success' === $notice ? 'sbm-alert sbm-alert-success' : 'sbm-alert sbm-alert-error';
-    $suffix = $code ? ' Mã booking: <strong>' . esc_html($code) . '</strong>.' : '';
+    $suffix = $code ? ' Booking code: <strong>' . esc_html($code) . '</strong>.' : '';
 
     return '<div class="' . esc_attr($class) . '">' . esc_html($message) . wp_kses_post($suffix) . '</div>';
 }

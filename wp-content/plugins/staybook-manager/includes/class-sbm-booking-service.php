@@ -20,7 +20,7 @@ class SBM_Booking_Service {
         $nights  = sbm_get_date_diff($check_in, $check_out);
 
         if ($nights < 1) {
-            return new WP_Error('invalid_dates', 'Ngay nhan va tra phong khong hop le.');
+            return new WP_Error('invalid_dates', 'Check-in and check-out dates are not valid.');
         }
 
         $subtotal = 0;
@@ -110,28 +110,28 @@ class SBM_Booking_Service {
         $payment     = isset($data['payment_method']) ? sanitize_text_field(wp_unslash($data['payment_method'])) : 'pay_later';
 
         if ('publish' !== get_post_status($property_id)) {
-            return new WP_Error('property_not_found', 'Cho o khong ton tai hoac chua san sang de dat.');
+            return new WP_Error('property_not_found', 'This stay does not exist or is not ready for booking.');
         }
 
         if ('yes' === sbm_get_setting('require_login_to_book') && ! is_user_logged_in()) {
-            return new WP_Error('login_required', 'Ban can dang nhap de dat phong.');
+            return new WP_Error('login_required', 'Please log in to book.');
         }
 
         if ('yes' !== sbm_get_setting('allow_guest_booking') && ! is_user_logged_in()) {
-            return new WP_Error('guest_booking_disabled', 'Website hien khong cho phep dat phong khi chua dang nhap.');
+            return new WP_Error('guest_booking_disabled', 'Guest booking is currently disabled. Please log in first.');
         }
 
         if (sbm_get_date_diff($check_in, $check_out) < 1) {
-            return new WP_Error('invalid_dates', 'Ngay nhan va tra phong khong hop le.');
+            return new WP_Error('invalid_dates', 'Check-in and check-out dates are not valid.');
         }
 
         $details = sbm_get_property_details($property_id);
         if ($guests > $details['max_guests']) {
-            return new WP_Error('too_many_guests', 'So luong khach vuot qua suc chua cua cho o.');
+            return new WP_Error('too_many_guests', 'The guest count is higher than this stay can host.');
         }
 
         if (! $this->is_available($property_id, $check_in, $check_out)) {
-            return new WP_Error('not_available', 'Khoang thoi gian ban chon da het phong hoac bi chan lich.');
+            return new WP_Error('not_available', 'Your selected dates are unavailable or blocked.');
         }
 
         $price = $this->calculate_price($property_id, $check_in, $check_out, $guests);
@@ -154,7 +154,7 @@ class SBM_Booking_Service {
         }
 
         if (! $customer_name || ! is_email($customer_email)) {
-            return new WP_Error('customer_invalid', 'Ten va email cua khach dat phong la bat buoc.');
+            return new WP_Error('customer_invalid', 'Customer name and email are required.');
         }
 
         $booking_code = 'SBM-' . gmdate('Ymd') . '-' . strtoupper(wp_generate_password(6, false, false));
@@ -194,7 +194,7 @@ class SBM_Booking_Service {
         );
 
         if (! $inserted) {
-            return new WP_Error('db_insert_failed', 'Khong the tao booking. Vui long thu lai.');
+            return new WP_Error('db_insert_failed', 'Could not create the booking. Please try again.');
         }
 
         $booking_id = (int) $wpdb->insert_id;
@@ -327,11 +327,11 @@ class SBM_Booking_Service {
         $reason      = isset($data['reason']) ? sanitize_text_field(wp_unslash($data['reason'])) : '';
 
         if ('publish' !== get_post_status($property_id)) {
-            return new WP_Error('property_not_found', 'Cho o khong hop le.');
+            return new WP_Error('property_not_found', 'Invalid stay.');
         }
 
         if (sbm_get_date_diff($start_date, $end_date) < 1) {
-            return new WP_Error('invalid_dates', 'Khoang ngay chan khong hop le.');
+            return new WP_Error('invalid_dates', 'The blocked date range is not valid.');
         }
 
         $inserted = $wpdb->insert(
@@ -347,7 +347,7 @@ class SBM_Booking_Service {
         );
 
         if (! $inserted) {
-            return new WP_Error('block_failed', 'Khong the tao lich chan.');
+            return new WP_Error('block_failed', 'Could not create the blocked date range.');
         }
 
         return true;
@@ -378,18 +378,18 @@ class SBM_Booking_Service {
         $admin_email    = sbm_get_setting('notification_email', get_option('admin_email'));
 
         if ('created' === $context) {
-            $subject_customer = 'Booking cua ban da duoc ghi nhan';
-            $message_customer = "Xin chao {$booking['customer_name']},\n\nBooking {$booking['booking_code']} cho {$property_title} da duoc tao.\nCheck-in: {$booking['check_in']}\nCheck-out: {$booking['check_out']}\nTong tien: " . wp_strip_all_tags(sbm_format_money($booking['total_amount'])) . "\nTrang thai: " . sbm_label($booking['status'], sbm_get_booking_statuses(), $booking['status']) . "\n\nChung toi se lien he voi ban som nhat.";
+            $subject_customer = 'Your booking request has been received';
+            $message_customer = "Hello {$booking['customer_name']},\n\nYour booking {$booking['booking_code']} for {$property_title} has been created.\nCheck-in: {$booking['check_in']}\nCheck-out: {$booking['check_out']}\nTotal: " . wp_strip_all_tags(sbm_format_money($booking['total_amount'])) . "\nStatus: " . sbm_label($booking['status'], sbm_get_booking_statuses(), $booking['status']) . "\n\nOur team will contact you soon.";
             wp_mail($booking['customer_email'], $subject_customer, $message_customer);
 
-            $subject_admin = 'Co booking moi tren StayBook';
-            $message_admin = "Ma booking: {$booking['booking_code']}\nKhach: {$booking['customer_name']}\nEmail: {$booking['customer_email']}\nCho o: {$property_title}\nTong tien: {$booking['total_amount']} {$booking['currency']}\nXem chi tiet: {$booking_url}";
+            $subject_admin = 'New booking on StayBook';
+            $message_admin = "Booking code: {$booking['booking_code']}\nCustomer: {$booking['customer_name']}\nEmail: {$booking['customer_email']}\nStay: {$property_title}\nTotal: {$booking['total_amount']} {$booking['currency']}\nView details: {$booking_url}";
             wp_mail($admin_email, $subject_admin, $message_admin);
             return;
         }
 
-        $subject_customer = 'Trang thai booking cua ban da thay doi';
-        $message_customer = "Booking {$booking['booking_code']} cua ban hien o trang thai: " . sbm_label($booking['status'], sbm_get_booking_statuses(), $booking['status']) . ".\nTrang thai thanh toan: " . sbm_label($booking['payment_status'], sbm_get_payment_statuses(), $booking['payment_status']) . ".";
+        $subject_customer = 'Your booking status has changed';
+        $message_customer = "Your booking {$booking['booking_code']} is now: " . sbm_label($booking['status'], sbm_get_booking_statuses(), $booking['status']) . ".\nPayment status: " . sbm_label($booking['payment_status'], sbm_get_payment_statuses(), $booking['payment_status']) . ".";
         wp_mail($booking['customer_email'], $subject_customer, $message_customer);
     }
 }
