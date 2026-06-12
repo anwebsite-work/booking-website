@@ -34,6 +34,12 @@ get_header();
                     <?php echo do_shortcode('[staybook_my_bookings]'); ?>
                 </div>
 
+            <?php elseif (is_page(array('gallery', 'nha-hang', 'blog', 'gioi-thieu', 'lien-he'))) : ?>
+                <!-- Static marketing pages -->
+                <div class="entry-content">
+                    <?php the_content(); ?>
+                </div>
+
             <?php else : ?>
                 <!-- Generic page -->
                 <article class="page-content-card" data-reveal>

@@ -15,9 +15,175 @@ class SBM_Shortcodes {
         add_shortcode('staybook_property', array($this, 'render_property'));
         add_shortcode('staybook_booking_form', array($this, 'render_booking_form'));
         add_shortcode('staybook_my_bookings', array($this, 'render_my_bookings'));
+        add_shortcode('staybook_gallery', array($this, 'render_gallery'));
+        add_shortcode('staybook_restaurant', array($this, 'render_restaurant'));
+        add_shortcode('staybook_blog', array($this, 'render_blog'));
+        add_shortcode('staybook_about', array($this, 'render_about'));
+        add_shortcode('staybook_contact', array($this, 'render_contact'));
 
         add_action('admin_post_nopriv_sbm_submit_booking', array($this, 'handle_booking_submission'));
         add_action('admin_post_sbm_submit_booking', array($this, 'handle_booking_submission'));
+    }
+
+    public function render_gallery() {
+        $items = array(
+            array('seed' => 'staybook-lobby', 'title' => 'Sảnh đón khách', 'cat' => 'Không gian'),
+            array('seed' => 'staybook-suite', 'title' => 'Suite hướng biển', 'cat' => 'Phòng nghỉ'),
+            array('seed' => 'staybook-pool', 'title' => 'Hồ bơi tầng thượng', 'cat' => 'Tiện ích'),
+            array('seed' => 'staybook-breakfast', 'title' => 'Bữa sáng riêng', 'cat' => 'Ẩm thực'),
+            array('seed' => 'staybook-spa', 'title' => 'Spa thư giãn', 'cat' => 'Wellness'),
+            array('seed' => 'staybook-terrace', 'title' => 'Sân hiên hoàng hôn', 'cat' => 'Trải nghiệm'),
+            array('seed' => 'staybook-family-room', 'title' => 'Phòng gia đình', 'cat' => 'Phòng nghỉ'),
+            array('seed' => 'staybook-restaurant', 'title' => 'Nhà hàng', 'cat' => 'Ẩm thực'),
+            array('seed' => 'staybook-city-view', 'title' => 'View thành phố', 'cat' => 'Không gian'),
+        );
+
+        ob_start();
+        ?>
+        <section class="static-page-section">
+            <div class="static-page-head" data-reveal>
+                <span class="section-label">Gallery</span>
+                <h2>Không gian nghỉ dưỡng qua từng khung hình</h2>
+                <p>Những góc nhìn tiêu biểu về phòng nghỉ, tiện ích, ẩm thực và trải nghiệm tại StayBook.</p>
+            </div>
+            <div class="gallery-masonry" data-reveal-group>
+                <?php foreach ($items as $index => $item) : ?>
+                    <figure class="gallery-tile<?php echo 0 === $index || 5 === $index ? ' gallery-tile--wide' : ''; ?>" data-reveal>
+                        <img src="<?php echo esc_url('https://picsum.photos/seed/' . $item['seed'] . '/900/650'); ?>" alt="<?php echo esc_attr($item['title']); ?>" loading="lazy">
+                        <figcaption>
+                            <span><?php echo esc_html($item['cat']); ?></span>
+                            <strong><?php echo esc_html($item['title']); ?></strong>
+                        </figcaption>
+                    </figure>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php
+
+        return ob_get_clean();
+    }
+
+    public function render_restaurant() {
+        $menus = array(
+            array('name' => 'Signature Breakfast', 'desc' => 'Bữa sáng Á - Âu, trái cây địa phương, cà phê rang mộc.', 'price' => '320.000đ'),
+            array('name' => 'Coastal Lunch Set', 'desc' => 'Hải sản theo mùa, salad nhiệt đới, món chính nhẹ.', 'price' => '580.000đ'),
+            array('name' => 'Chef Dinner Tasting', 'desc' => 'Set 5 món với pairing rượu vang hoặc mocktail.', 'price' => '1.450.000đ'),
+        );
+
+        ob_start();
+        ?>
+        <section class="static-page-section restaurant-page">
+            <div class="static-split">
+                <div data-reveal>
+                    <span class="section-label">Nhà hàng</span>
+                    <h2>Ẩm thực tinh tế cho từng nhịp nghỉ</h2>
+                    <p>Không gian nhà hàng mở cả ngày, phục vụ bữa sáng riêng, set trưa nhẹ, tiệc tối lãng mạn và thực đơn theo mùa cho gia đình hoặc nhóm nhỏ.</p>
+                    <div class="static-feature-list">
+                        <span>Nguyên liệu địa phương</span>
+                        <span>Phục vụ tại phòng</span>
+                        <span>Set menu riêng theo dịp</span>
+                    </div>
+                </div>
+                <img src="https://picsum.photos/seed/staybook-dining-room/900/650" alt="Nhà hàng StayBook" loading="lazy" data-reveal="right">
+            </div>
+            <div class="menu-grid" data-reveal-group>
+                <?php foreach ($menus as $menu) : ?>
+                    <article class="menu-card" data-reveal>
+                        <span><?php echo esc_html($menu['price']); ?></span>
+                        <h3><?php echo esc_html($menu['name']); ?></h3>
+                        <p><?php echo esc_html($menu['desc']); ?></p>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php
+
+        return ob_get_clean();
+    }
+
+    public function render_blog() {
+        $posts = array(
+            array('seed' => 'staybook-guide-1', 'cat' => 'Cẩm nang', 'title' => 'Cách chọn phòng phù hợp cho kỳ nghỉ gia đình', 'desc' => 'Những tiêu chí nên xem trước khi đặt: sức chứa, bếp, tiện ích trẻ em và chính sách check-in.'),
+            array('seed' => 'staybook-guide-2', 'cat' => 'Trải nghiệm', 'title' => 'Một ngày nghỉ dưỡng chậm tại thành phố biển', 'desc' => 'Lịch trình nhẹ nhàng từ bữa sáng, spa, hoàng hôn đến bữa tối riêng tư.'),
+            array('seed' => 'staybook-guide-3', 'cat' => 'Mẹo đặt phòng', 'title' => 'Khi nào nên đặt sớm để có giá tốt hơn?', 'desc' => 'Gợi ý thời điểm đặt phòng cuối tuần, mùa cao điểm và các dịp lễ.'),
+        );
+
+        ob_start();
+        ?>
+        <section class="static-page-section">
+            <div class="static-page-head" data-reveal>
+                <span class="section-label">Blog</span>
+                <h2>Cẩm nang lưu trú và cảm hứng du lịch</h2>
+                <p>Các bài viết mẫu giúp khách hiểu hơn về phòng, trải nghiệm và cách đặt kỳ nghỉ phù hợp.</p>
+            </div>
+            <div class="blog-card-grid" data-reveal-group>
+                <?php foreach ($posts as $post) : ?>
+                    <article class="blog-card" data-reveal>
+                        <img src="<?php echo esc_url('https://picsum.photos/seed/' . $post['seed'] . '/760/480'); ?>" alt="<?php echo esc_attr($post['title']); ?>" loading="lazy">
+                        <div>
+                            <span><?php echo esc_html($post['cat']); ?></span>
+                            <h3><?php echo esc_html($post['title']); ?></h3>
+                            <p><?php echo esc_html($post['desc']); ?></p>
+                            <a href="<?php echo esc_url(get_post_type_archive_link('sbm_property') ?: home_url('/cho-o')); ?>">Xem phòng phù hợp</a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php
+
+        return ob_get_clean();
+    }
+
+    public function render_about() {
+        ob_start();
+        ?>
+        <section class="static-page-section">
+            <div class="static-split">
+                <img src="https://picsum.photos/seed/staybook-about-team/900/650" alt="Đội ngũ StayBook" loading="lazy" data-reveal="left">
+                <div data-reveal>
+                    <span class="section-label">Giới thiệu</span>
+                    <h2>StayBook xây trải nghiệm lưu trú dễ đặt, dễ quản lý</h2>
+                    <p>StayBook kết hợp giao diện đặt phòng hiện đại với quy trình quản trị rõ ràng cho khách sạn, homestay, villa và resort nhỏ.</p>
+                    <div class="about-number-grid">
+                        <div><strong>15+</strong><span>Năm kinh nghiệm vận hành</span></div>
+                        <div><strong>24/7</strong><span>Hỗ trợ khách lưu trú</span></div>
+                        <div><strong>4.8</strong><span>Điểm hài lòng trung bình</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <?php
+
+        return ob_get_clean();
+    }
+
+    public function render_contact() {
+        ob_start();
+        ?>
+        <section class="static-page-section contact-page">
+            <div class="contact-grid">
+                <div class="contact-card" data-reveal>
+                    <span class="section-label">Liên hệ</span>
+                    <h2>Sẵn sàng hỗ trợ đặt phòng và tư vấn kỳ nghỉ</h2>
+                    <p>Gửi yêu cầu cho đội ngũ StayBook hoặc liên hệ trực tiếp qua điện thoại và email.</p>
+                    <div class="contact-lines">
+                        <a href="tel:<?php echo esc_attr(get_option('royelle_phone', '1000000000')); ?>"><?php echo esc_html(get_option('royelle_phone', '(000) 000-0000')); ?></a>
+                        <a href="mailto:<?php echo esc_attr(get_option('royelle_email', 'example@gmail.com')); ?>"><?php echo esc_html(get_option('royelle_email', 'example@gmail.com')); ?></a>
+                        <span><?php echo esc_html(get_option('royelle_address', '2464 Royal Ln. Mesa, New Jersey 45463')); ?></span>
+                    </div>
+                </div>
+                <form class="contact-form-card" data-reveal="right">
+                    <label>Họ và tên<input type="text" placeholder="Nguyễn Văn A"></label>
+                    <label>Email<input type="email" placeholder="email@example.com"></label>
+                    <label>Nhu cầu<textarea rows="5" placeholder="Tôi muốn tư vấn phòng cho 2 người cuối tuần này..."></textarea></label>
+                    <button class="sbm-button" type="button">Gửi yêu cầu</button>
+                </form>
+            </div>
+        </section>
+        <?php
+
+        return ob_get_clean();
     }
 
     public function handle_booking_submission() {

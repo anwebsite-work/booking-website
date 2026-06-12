@@ -5,7 +5,7 @@ if (! defined('ABSPATH')) {
 }
 
 class SBM_Install {
-    const SEED_VERSION = '2026-06-12';
+    const SEED_VERSION = '2026-06-12-pages';
 
     public static function activate() {
         self::create_tables();
@@ -112,6 +112,31 @@ class SBM_Install {
                 'title'   => 'Booking của tôi',
                 'slug'    => 'booking-cua-toi',
                 'content' => '<!-- wp:shortcode -->[staybook_my_bookings]<!-- /wp:shortcode -->',
+            ),
+            array(
+                'title'   => 'Gallery',
+                'slug'    => 'gallery',
+                'content' => '<!-- wp:shortcode -->[staybook_gallery]<!-- /wp:shortcode -->',
+            ),
+            array(
+                'title'   => 'Nha hang',
+                'slug'    => 'nha-hang',
+                'content' => '<!-- wp:shortcode -->[staybook_restaurant]<!-- /wp:shortcode -->',
+            ),
+            array(
+                'title'   => 'Blog',
+                'slug'    => 'blog',
+                'content' => '<!-- wp:shortcode -->[staybook_blog]<!-- /wp:shortcode -->',
+            ),
+            array(
+                'title'   => 'Gioi thieu',
+                'slug'    => 'gioi-thieu',
+                'content' => '<!-- wp:shortcode -->[staybook_about]<!-- /wp:shortcode -->',
+            ),
+            array(
+                'title'   => 'Lien he',
+                'slug'    => 'lien-he',
+                'content' => '<!-- wp:shortcode -->[staybook_contact]<!-- /wp:shortcode -->',
             ),
         );
 
